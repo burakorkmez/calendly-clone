@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-// Plan details from the spec. Checkout is wired up in phase 8; until then both buttons go to sign-up.
+// Free starts at sign-up. Pro goes to billing (sign-in first if needed), which opens Stripe Checkout.
 const PLANS = [
   {
     name: "Free",
@@ -11,6 +11,7 @@ const PLANS = [
     blurb: "Everything you need to start taking bookings.",
     features: ["1 event type", "Unlimited bookings", "Personal booking page", "Email confirmations with calendar invite"],
     cta: "Start for free",
+    href: "/sign-up",
   },
   {
     name: "Pro",
@@ -18,6 +19,7 @@ const PLANS = [
     blurb: "For people whose calendar is their business.",
     features: ["Unlimited event types", "Custom booking questions", "No Slotify branding", "Everything in Free"],
     cta: "Go Pro",
+    href: "/dashboard/settings#billing",
     featured: true,
   },
 ];
@@ -38,7 +40,7 @@ export function Pricing() {
             <div className="relative">
               <PlanBody plan={plan} />
               <Button asChild size="lg" className="mt-8 w-full rounded-full bg-ink-foreground text-ink hover:bg-ink-foreground/90">
-                <Link href="/sign-up">{plan.cta}</Link>
+                <Link href={plan.href}>{plan.cta}</Link>
               </Button>
             </div>
           </div>
@@ -46,7 +48,7 @@ export function Pricing() {
           <div key={plan.name} className="rounded-[2rem] border bg-card p-8">
             <PlanBody plan={plan} />
             <Button asChild size="lg" variant="outline" className="mt-8 w-full rounded-full bg-transparent">
-              <Link href="/sign-up">{plan.cta}</Link>
+              <Link href={plan.href}>{plan.cta}</Link>
             </Button>
           </div>
         ),

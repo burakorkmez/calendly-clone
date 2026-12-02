@@ -23,8 +23,11 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://slotify.fun"),
   title: "Slotify — Scheduling made simple",
   description: "Share your booking link and let people schedule time with you.",
+  openGraph: { siteName: "Slotify", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -35,7 +38,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${jost.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <ClerkProvider appearance={{ theme: shadcn }}>
+        {/* After sign-in/up, land on the dashboard; it sends new users to onboarding. */}
+        <ClerkProvider
+          appearance={{ theme: shadcn }}
+          signInFallbackRedirectUrl="/dashboard"
+          signUpFallbackRedirectUrl="/dashboard"
+        >
           <Providers>{children}</Providers>
         </ClerkProvider>
       </body>
